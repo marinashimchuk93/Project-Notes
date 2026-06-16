@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>NOTES</title>
+  </head>
+  <body>
+    <!-- Контейнер для уведомлений -->
+    <div id="toast-container" class="toast-container"></div>
+    <header class="header">
+      <div class="container">
+        <div class="header-wrapper">
+          <a href="/">
+            <img
+              src="./images/notes-image.svg"
+              alt="Notes-Logo"
+              width="110"
+              height="24"
+            />
+          </a>
+          <div class="counter-wrapper">
+            <img src="./icons/notes-count.svg" alt="" width="24" height="24" />
+            <span class="counter-info"
+              >Всего заметок: <span class="counter-value">0</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main>
+      <h1 class="visually-hidden">Managing personal notes</h1>
+      <section>
+        <h2 class="visually-hidden">Create a new note</h2>
+        <div class="container">
+          <div class="form-wrapper">
+            <!-- Добавлен novalidate, чтобы кастомные ошибки не перебивались браузерными -->
+            <form
+              id="add-note-form"
+              class="form-note"
+              action="#"
+              method="POST"
+              novalidate
+            >
+              <div class="form-main-fields">
+                <div class="form-group">
+                  <label for="note-title" class="form-label"
+                    >Название заметки</label
+                  >
+                  <input
+                    type="text"
+                    id="note-title"
+                    class="form-input"
+                    placeholder="Напишите название новой заметки..."
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="note-description" class="form-label"
+                    >Описание новой заметки</label
+                  >
+                  <textarea
+                    id="note-description"
+                    class="form-textarea"
+                    placeholder="Напишите описание новой заметки..."
+                  ></textarea>
+                </div>
+              </div>
+              <div class="form-controls">
+                <fieldset class="fieldset">
+                  <legend class="label">Выберите цвет заметки</legend>
+                  <ul class="radio-list">
+                    <li>
+                      <input
+                        checked
+                        class="radio"
+                        type="radio"
+                        name="color"
+                        value="yellow"
+                        aria-label="yellow"
+                      />
+                    </li>
+                    <li>
+                      <input
+                        class="radio"
+                        type="radio"
+                        name="color"
+                        value="red"
+                        aria-label="red"
+                      />
+                    </li>
+                    <li>
+                      <input
+                        class="radio"
+                        type="radio"
+                        name="color"
+                        value="green"
+                        aria-label="green"
+                      />
+                    </li>
+                    <li>
+                      <input
+                        class="radio"
+                        type="radio"
+                        name="color"
+                        value="blue"
+                        aria-label="blue"
+                      />
+                    </li>
+                    <li>
+                      <input
+                        class="radio"
+                        type="radio"
+                        name="color"
+                        value="purple"
+                        aria-label="purple"
+                      />
+                    </li>
+                  </ul>
+                </fieldset>
+                <button type="submit" class="submit-button">
+                  <svg
+                    class="btn-icon"
+                    aria-hidden="true"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 14 14"
+                  >
+                    <path
+                      d="M7 1v12M1 7h12"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Добавить заметку
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+      <section class="notes-display-section">
+        <div class="container">
+          <h2 class="visually-hidden">Your notes</h2>
+          <div class="filter-controls">
+            <label class="filter-label">
+              <input type="checkbox" class="filter-checkbox" />
+              <span class="filter-text">Показать только избранные заметки</span>
+            </label>
+          </div>
+          <ul class="notes-grid"></ul>
+        </div>
+      </section>
+    </main>
+    <script src="./script.js"></script>
+  </body>
+</html>

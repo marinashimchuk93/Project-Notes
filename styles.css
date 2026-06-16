@@ -1,0 +1,564 @@
+/**
+  Нормализация блочной модели
+ */
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+/**
+  Убираем внутренние отступы слева тегам списков,
+  у которых есть атрибут class
+ */
+:where(ul, ol):where([class]) {
+  padding-left: 0;
+}
+
+/**
+  Убираем внешние отступы body и двум другим тегам,
+  у которых есть атрибут class
+ */
+body,
+:where(blockquote, figure, fieldset):where([class]) {
+  margin: 0;
+}
+
+/**
+  Убираем внешние отступы вертикали нужным тегам,
+  у которых есть атрибут class
+ */
+:where(h1, h2, h3, h4, h5, h6, p, ul, ol, dl):where([class]) {
+  margin-block: 0;
+}
+
+:where(dd[class]) {
+  margin-left: 0;
+}
+
+:where(fieldset[class]) {
+  padding: 0;
+  border: none;
+}
+
+/**
+  Убираем стандартный маркер маркированному списку,
+  у которого есть атрибут class
+ */
+:where(ul[class]) {
+  list-style: none;
+}
+
+:where(address[class]) {
+  font-style: normal;
+}
+
+/**
+  Обнуляем вертикальные внешние отступы параграфа,
+  объявляем локальную переменную для внешнего отступа вниз,
+  чтобы избежать взаимодействие с более сложным селектором
+ */
+p {
+  --paragraphMarginBottom: 24px;
+
+  margin-block: 0;
+}
+
+/**
+  Внешний отступ вниз для параграфа без атрибута class,
+  который расположен не последним среди своих соседних элементов
+ */
+p:where(:not([class]):not(:last-child)) {
+  margin-bottom: var(--paragraphMarginBottom);
+}
+
+/**
+  Упрощаем работу с изображениями и видео
+ */
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/**
+  Наследуем свойства шрифт для полей ввода
+ */
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
+
+html {
+  /**
+    Пригодится в большинстве ситуаций
+    (когда, например, нужно будет "прижать" футер к низу сайта)
+   */
+  height: 100%;
+  /**
+    Убираем скачок интерфейса по горизонтали
+    при появлении / исчезновении скроллбара
+   */
+  scrollbar-gutter: stable;
+  /**
+    Плавный скролл
+   */
+  scroll-behavior: smooth;
+}
+
+body {
+  /**
+    Пригодится в большинстве ситуаций
+    (когда, например, нужно будет "прижать" футер к низу сайта)
+   */
+  min-height: 100%;
+  /**
+    Унифицированный интерлиньяж
+   */
+  line-height: 1.5;
+}
+
+/**
+  Нормализация высоты элемента ссылки при его инспектировании в DevTools
+ */
+a:where([class]) {
+  display: inline-flex;
+}
+
+/**
+  Курсор-рука при наведении на элемент
+ */
+button,
+label {
+  cursor: pointer;
+}
+
+/**
+  Убирает серую подсветку при тапе на мобильных устройствах (iOS/Android)
+ */
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/**
+  Приводим к единому цвету svg-элементы
+  (за исключением тех, у которых уже указан
+  атрибут fill со значением 'none' или начинается с 'url')
+ */
+:where([fill]:not([fill="none"], [fill^="url"])) {
+  fill: currentColor;
+}
+
+/**
+  Приводим к единому цвету svg-элементы
+  (за исключением тех, у которых уже указан
+  атрибут stroke со значением 'none')
+ */
+:where([stroke]:not([stroke="none"], [stroke^="url"])) {
+  stroke: currentColor;
+}
+
+/**
+  Чиним баг задержки смены цвета при взаимодействии с svg-элементами
+ */
+svg * {
+  transition-property: fill, stroke;
+}
+
+/**
+  Приведение рамок таблиц в классический 'collapse' вид
+ */
+:where(table) {
+  border-collapse: collapse;
+  border-color: currentColor;
+}
+
+/**
+  Удаляем все анимации и переходы для людей,
+  которые предпочитают их не использовать
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:root {
+  --color-light: #ffffff;
+  --color-dark: #000000;
+  --color-light-gray: #919191;
+  --color-blue: #457cdc;
+
+  --container-width: 1152px;
+  --container-padding-x: 64px;
+
+  --border-radius: 10px;
+
+  --transition-duration: 0.2s;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 400;
+  color: var(--color-dark);
+  background: #fafafc;
+  min-width: 375px;
+}
+
+.header {
+  padding-block: 18px;
+  background-color: var(--color-light);
+  box-shadow:
+    0 1px 3px 0 rgba(11, 12, 13, 0.16),
+    0 0 1px 0 rgba(11, 12, 13, 0.24);
+
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.container {
+  max-width: calc(var(--container-width) + var(--container-padding-x) * 2);
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--container-padding-x);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  border: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+  clip-path: inset(100%) !important;
+  clip: rect(0 0 0 0) !important;
+  overflow: hidden !important;
+}
+
+.toast-container {
+  position: fixed;
+  top: 500px;
+  right: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 100;
+}
+
+.toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--color-light);
+  border-radius: var(--border-radius);
+  box-shadow:
+    0 8px 12px 0 rgba(11, 12, 13, 0.08),
+    0 16px 24px 0 rgba(11, 12, 13, 0.04),
+    0 1px 2px 0 rgba(11, 12, 13, 0.08);
+  opacity: 0;
+  transform: translateY(-10px);
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.toast-error {
+  background-color: #f23d5b;
+}
+
+.toast-success {
+  background-color: #47b27d;
+}
+
+.toast-icon {
+  flex-shrink: 0;
+}
+
+.toast.toast-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.header-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.counter-wrapper {
+  display: flex;
+  column-gap: 12px;
+}
+
+.counter-info {
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.counter-value {
+  font-weight: 700;
+}
+
+.form-wrapper {
+  margin-top: 24px;
+  padding: 24px;
+  border-radius: 4px;
+  box-shadow:
+    0 8px 12px 0 rgba(11, 12, 13, 0.08),
+    0 16px 24px 0 rgba(11, 12, 13, 0.04),
+    0 1px 2px 0 rgba(11, 12, 13, 0.08);
+  background: var(--color-light);
+}
+
+.form-note {
+  display: flex;
+  column-gap: 24px;
+}
+
+.form-main-fields {
+  display: flex;
+  flex-direction: column;
+  row-gap: 12px;
+  max-width: 848px;
+  width: 100%;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-label {
+  font-size: 12px;
+  line-height: 2;
+  color: var(--color-light-gray);
+}
+
+.form-input,
+.form-textarea {
+  border: 1px solid #e8e8e8;
+  border-radius: var(--border-radius);
+  padding: 6px 12px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--color-light-gray);
+}
+
+.form-input {
+  height: 36px;
+  max-width: 344px;
+  width: 100%;
+}
+
+.form-textarea {
+  min-height: 84px;
+}
+
+.form-controls {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  row-gap: 12px;
+  max-width: 232px;
+  width: 100%;
+}
+
+fieldset {
+  all: unset;
+}
+
+legend {
+  all: unset;
+}
+
+.radio-list {
+  display: flex;
+  gap: 14px;
+  list-style: none;
+  padding-left: 0;
+}
+
+.radio {
+  appearance: none;
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: green;
+}
+
+.radio[value="red"],
+.note-card.note-red {
+  background-color: #f37d7d;
+}
+
+.radio[value="green"],
+.note-card.note-green {
+  background-color: #c2f37d;
+}
+
+.radio[value="blue"],
+.note-card.note-blue {
+  background-color: #7de1f3;
+}
+
+.radio[value="yellow"],
+.note-card.note-yellow {
+  background-color: #f3db7d;
+}
+
+.radio[value="purple"],
+.note-card.note-purple {
+  background-color: #e77df3;
+}
+
+.radio:checked {
+  border-color: var(--color-light);
+  box-shadow:
+    0 0 0 3px var(--color-light),
+    /* Внутренняя обводка для создания промежутка */ 0 0 0 4.5px #007bff; /* Внешняя обводка */
+}
+
+.submit-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 24px;
+  width: 100%;
+  height: 36px;
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--color-light);
+  border: 1.5px solid transparent;
+  border-radius: var(--border-radius);
+  background-color: var(--color-blue);
+  transition: var(--transition-duration);
+}
+
+.submit-button:hover {
+  color: var(--color-dark);
+  background-color: var(--color-light);
+  border: 1.5px solid var(--color-blue);
+}
+
+.notes-display-section {
+  margin-top: 24px;
+}
+
+.filter-controls {
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: end;
+}
+
+.filter-label {
+  display: flex;
+  column-gap: 8px;
+}
+
+.filter-text {
+  font-size: 12px;
+  line-height: 2;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(368px, 1fr));
+  align-items: start;
+  gap: 24px;
+}
+
+.notes-grid li:has(.empty-message) {
+  grid-column: 1 / -1; /* Растягивает от первой до последней колонки */
+  width: 100%;
+}
+
+.empty-message {
+  font-weight: 500;
+  font-size: 16px;
+  text-align: center;
+  padding-top: 140px;
+}
+
+.note-card {
+  border-radius: var(--border-radius);
+  box-shadow:
+    0 4px 8px 0 rgba(11, 12, 13, 0.08),
+    0 8px 16px 0 rgba(11, 12, 13, 0.04),
+    0 1px 2px 0 rgba(11, 12, 13, 0.08);
+  background-color: #f3db7d;
+  overflow: hidden;
+}
+
+.note-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: 12px;
+  padding: 12px;
+}
+
+.note-card-title {
+  font-weight: 500;
+  font-size: 16px;
+  color: #292515;
+}
+
+.note-actions {
+  display: flex;
+  column-gap: 12px;
+}
+
+.action-button {
+  padding: 4px;
+  margin: -4px;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  transition: var(--transition-duration);
+}
+
+.action-button:hover {
+  border: 1px solid var(--color-dark);
+}
+
+.note-body {
+  padding: 12px;
+  width: 100%;
+  font-size: 14px;
+  line-height: 1.7;
+  background-color: var(--color-light);
+}
+
+@media screen and (max-width: 768px) {
+  .container {
+    padding-inline: 32px;
+  }
+
+  .form-note {
+    flex-direction: column;
+    row-gap: 12px;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .form-input,
+  .form-textarea {
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+}
